@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SWIFT Cover Payment Quiz 🏦</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Righteous&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #eef0f5;
+  --surface: #f8f9fc;
+  --card: #ffffff;
+  --border: #dde1ea;
+  --text: #1e2535;
+  --muted: #7a85a0;
+  --b1: #e0394a;  --b1-bg: rgba(224,57,74,0.09);   --b1-bd: rgba(224,57,74,0.35);
+  --b2: #2b72d8;  --b2-bg: rgba(43,114,216,0.09);  --b2-bd: rgba(43,114,216,0.35);
+  --b3: #c47d0a;  --b3-bg: rgba(196,125,10,0.09);  --b3-bd: rgba(196,125,10,0.35);
+  --b4: #0e9e6e;  --b4-bg: rgba(14,158,110,0.09);  --b4-bd: rgba(14,158,110,0.35);
+  --b5: #8040c8;  --b5-bg: rgba(128,64,200,0.09);  --b5-bd: rgba(128,64,200,0.35);
+  --em: #8494b0;  --em-bg: rgba(132,148,176,0.1);  --em-bd: rgba(132,148,176,0.4);
+  --ok: #0e9e6e;
+  --err: #e0394a;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  min-height: 100vh;
+  padding: 28px 16px 60px;
+  background-image:
+    radial-gradient(ellipse at 10% 20%, rgba(43,114,216,0.06) 0%, transparent 50%),
+    radial-gradient(ellipse at 90% 80%, rgba(128,64,200,0.05) 0%, transparent 50%);
+}
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background-image: radial-gradient(circle, rgba(0,0,0,0.04) 1px, transparent 1px);
+  background-size: 30px 30px;
+  pointer-events: none; z-index: 0;
+}
+
+.wrap {
+  position: relative; z-index: 1;
+  max-width: 860px; margin: 0 auto;
+}
+
+/* ── Header ── */
+.header { text-align: center; margin-bottom: 28px; animation: fadeUp .5s ease; }
+.logo {
+  font-family: 'Righteous', sans-serif;
+  font-size: clamp(30px,6vw,52px);
+  letter-spacing: -1px; line-height: 1;
+  background: linear-gradient(130deg, #2b72d8 0%, #8040c8 50%, #e0394a 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  margin-bottom: 6px;
+}
+.tagline {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px; color: var(--muted);
+  text-transform: uppercase; letter-spacing: 3px;
+}
+
+/* ── Progress ── */
+.progress-strip {
+  display: flex; align-items: center; justify-content: center;
+  gap: 10px; margin-bottom: 8px;
+  animation: fadeUp .5s ease .05s both;
+}
+.prog-dot {
+  width: 10px; height: 10px; border-radius: 50%;
+  background: #ccd1dd; transition: all .35s ease;
+}
+.prog-dot.active  { background: #2b72d8; box-shadow: 0 0 8px rgba(43,114,216,0.4); transform: scale(1.4); }
+.prog-dot.done    { background: var(--ok); box-shadow: 0 0 6px rgba(14,158,110,0.35); }
+.prog-lbl { font-family:'Space Mono',monospace; font-size:11px; color:var(--muted); margin-left:4px; }
+
+.score-strip {
+  text-align: right;
+  font-family: 'Space Mono', monospace; font-size: 12px; color: var(--muted);
+  margin-bottom: 18px; animation: fadeUp .5s ease .08s both;
+}
+.score-strip em { color: var(--ok); font-style: normal; font-weight: 700; }
+
+/* ── Flow Diagram ── */
+.flow {
+  display: flex; align-items: flex-start; justify-content: center;
+  padding: 36px 16px 16px;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 18px; margin-bottom: 20px; position: relative;
+  animation: fadeUp .5s ease .1s both; gap: 0;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+}
+.flow::after {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(0,0,0,0.06), transparent);
+}
+.flow-bank { display: flex; flex-direction: column; align-items: center; gap: 6px; flex-shrink: 0; }
+.flow-icon {
+  width: 46px; height: 46px; border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Space Mono', monospace; font-size: 11px; font-weight: 700;
+  border: 2px solid; transition: all .4s ease; position: relative;
+}
+.flow-name { font-size: 10px; color: var(--muted); font-family: 'Space Mono', monospace; }
+
+.flow-conn {
+  flex: 1; display: flex; flex-direction: column; align-items: center;
+  min-width: 30px; position: relative; padding-top: 22px;
+}
+.flow-line {
+  width: 100%; height: 2px; border-radius: 2px;
+  background: #d0d5e2; transition: all .4s ease; position: relative;
+}
+.flow-line::after {
+  content: '▶'; position: absolute; right: -7px; top: -9px;
+  font-size: 10px; color: #b0b8cc;
+}
+.flow-line.hop-active {
+  background: linear-gradient(90deg, var(--b2), var(--b5));
+  box-shadow: 0 0 8px rgba(43,114,216,0.35);
+}
+.flow-line.hop-done { background: var(--ok); }
+.flow-conn-lbl {
+  font-size: 9px; color: var(--muted);
+  font-family: 'Space Mono', monospace; margin-top: 5px; white-space: nowrap;
+}
+
+/* flow line for light bg */
+.flow-line.hop-cover {
+  background: var(--border);
+}
+
+/* ── Direct flow (Round 1) ── */
+.flow-direct {
+  flex-direction: column; align-items: stretch; gap: 0; padding: 14px 16px 16px;
+}
+.flow-legend-row {
+  display: flex; gap: 18px; justify-content: center; margin-bottom: 6px;
+}
+.flow-leg {
+  font-family: 'Space Mono', monospace; font-size: 10px;
+  padding: 3px 10px; border-radius: 20px;
+}
+.leg-008 { color: #2b72d8; background: rgba(43,114,216,0.08); border: 1px solid rgba(43,114,216,0.25); }
+.leg-009 { color: var(--muted); background: rgba(0,0,0,0.04); border: 1px solid var(--border); }
+
+.flow-inner { position: relative; }
+.flow-arc-wrap {
+  width: 100%; padding: 0 20px; box-sizing: border-box; margin-bottom: -4px;
+}
+.flow-arc-svg { width: 100%; height: 52px; display: block; }
+.flow-banks-row {
+  display: flex; align-items: flex-start; justify-content: center; gap: 0;
+}
+
+/* ── Message Card ── */
+.msg-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 20px; overflow: hidden; margin-bottom: 18px;
+  animation: fadeUp .5s ease .15s both;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.07);
+}
+.msg-head {
+  padding: 18px 22px; border-bottom: 1px solid var(--border);
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 14px;
+}
+.msg-route { font-size: 18px; font-weight: 600; margin-bottom: 4px; display: flex; align-items: center; gap: 8px; }
+.msg-desc  { font-size: 13px; color: var(--muted); line-height: 1.45; }
+.msg-badge {
+  font-family: 'Space Mono', monospace; font-size: 12px; font-weight: 700;
+  padding: 6px 14px; border-radius: 8px; border: 1px solid; white-space: nowrap; flex-shrink: 0;
+}
+.badge-008 { color: var(--b2); border-color: var(--b2-bd); background: var(--b2-bg); }
+.badge-009 { color: var(--b5); border-color: var(--b5-bd); background: var(--b5-bg); }
+
+.note-bar {
+  padding: 10px 22px; background: rgba(128,64,200,0.06);
+  border-bottom: 1px solid var(--border);
+  font-size: 12px; color: #8040c8; display: flex; gap: 8px; align-items: center;
+}
+
+.sec-bar {
+  padding: 10px 22px; background: rgba(0,0,0,0.025);
+  border-bottom: 1px solid var(--border);
+  font-family: 'Space Mono', monospace; font-size: 10px; color: var(--muted);
+  text-transform: uppercase; letter-spacing: 2px;
+}
+
+/* ── Fields ── */
+.fields { padding: 10px; }
+.frow {
+  display: grid; grid-template-columns: 1.1fr 1fr;
+  align-items: center; gap: 10px;
+  padding: 5px 8px; border-radius: 10px; margin-bottom: 2px;
+  transition: background .2s;
+}
+.frow:hover { background: rgba(0,0,0,0.02); }
+.frow.pre { opacity: .45; }
+
+.fname {
+  font-family: 'Space Mono', monospace; font-size: 10.5px;
+  color: var(--muted); line-height: 1.35;
+}
+
+.fbox {
+  height: 40px; border: 2px dashed #ccd1dd; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  cursor: pointer; transition: all .22s ease; user-select: none;
+  font-family: 'Space Mono', monospace; font-size: 11.5px; font-weight: 700;
+  color: var(--muted); position: relative; overflow: hidden;
+}
+.fbox.pre-box {
+  border-style: solid; border-color: rgba(0,0,0,0.08);
+  cursor: default; background: rgba(0,0,0,0.025);
+  font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 500;
+}
+.fbox:not(.pre-box):not(.ok):not(.err):hover { border-color: rgba(0,0,0,0.25); background: rgba(0,0,0,0.03); }
+.fbox.ready { border-color: rgba(0,0,0,0.3); border-style: solid; background: rgba(0,0,0,0.03); transform: scale(1.02); }
+
+.fbox.ok  { border-style:solid; border-color: var(--ok) !important; background: rgba(16,185,129,0.1) !important; color: var(--ok) !important; cursor: default; }
+.fbox.err { border-style:solid; border-color: var(--err) !important; background: rgba(244,63,94,0.1) !important; color: var(--err) !important; cursor: default; animation: shake .4s ease; }
+
+/* bank fill colors */
+.fB1  { border-style:solid; border-color: var(--b1-bd) !important; background: var(--b1-bg) !important; color: var(--b1) !important; }
+.fB2  { border-style:solid; border-color: var(--b2-bd) !important; background: var(--b2-bg) !important; color: var(--b2) !important; }
+.fB3  { border-style:solid; border-color: var(--b3-bd) !important; background: var(--b3-bg) !important; color: var(--b3) !important; }
+.fB4  { border-style:solid; border-color: var(--b4-bd) !important; background: var(--b4-bg) !important; color: var(--b4) !important; }
+.fB5  { border-style:solid; border-color: var(--b5-bd) !important; background: var(--b5-bg) !important; color: var(--b5) !important; }
+.fEM  { border-style:solid; border-color: var(--em-bd) !important; background: var(--em-bg) !important; color: var(--em)  !important; }
+
+.hint-i { font-size: 9px; opacity: .4; pointer-events: none; }
+
+.fbox-clear {
+  display: none; align-items: center; justify-content: center;
+  width: 18px; height: 18px; border-radius: 50%;
+  background: rgba(0,0,0,0.12); color: inherit;
+  font-size: 11px; line-height: 1; cursor: pointer;
+  border: none; padding: 0; flex-shrink: 0;
+  font-family: monospace; font-weight: 700;
+  transition: background .15s;
+}
+.fbox-clear:hover { background: rgba(0,0,0,0.22); }
+.fbox.has-val .fbox-clear { display: flex; }
+
+/* ── Chip Palette ── */
+.palette {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 16px; padding: 18px 20px; margin-bottom: 16px;
+  animation: fadeUp .5s ease .2s both;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+}
+.pal-lbl {
+  font-family: 'Space Mono', monospace; font-size: 10px; color: var(--muted);
+  text-transform: uppercase; letter-spacing: 2px; margin-bottom: 14px;
+}
+.chips { display: flex; flex-wrap: wrap; gap: 10px; }
+.chip {
+  padding: 10px 20px; border-radius: 50px; border: 2px solid;
+  font-family: 'Space Mono', monospace; font-size: 12px; font-weight: 700;
+  cursor: pointer; transition: all .2s ease; user-select: none; letter-spacing: .5px;
+}
+.chip:hover { transform: translateY(-2px); box-shadow: 0 4px 14px rgba(0,0,0,.35); }
+.chip.sel { transform: translateY(-3px) scale(1.07); }
+
+.cB1 { color:var(--b1); border-color:var(--b1-bd); background:var(--b1-bg); }
+.cB1.sel { box-shadow: 0 0 0 3px rgba(244,63,94,.4), 0 6px 20px rgba(244,63,94,.3); }
+.cB2 { color:var(--b2); border-color:var(--b2-bd); background:var(--b2-bg); }
+.cB2.sel { box-shadow: 0 0 0 3px rgba(59,130,246,.4), 0 6px 20px rgba(59,130,246,.3); }
+.cB3 { color:var(--b3); border-color:var(--b3-bd); background:var(--b3-bg); }
+.cB3.sel { box-shadow: 0 0 0 3px rgba(245,158,11,.4), 0 6px 20px rgba(245,158,11,.3); }
+.cB4 { color:var(--b4); border-color:var(--b4-bd); background:var(--b4-bg); }
+.cB4.sel { box-shadow: 0 0 0 3px rgba(16,185,129,.4), 0 6px 20px rgba(16,185,129,.3); }
+.cB5 { color:var(--b5); border-color:var(--b5-bd); background:var(--b5-bg); }
+.cB5.sel { box-shadow: 0 0 0 3px rgba(168,85,247,.4), 0 6px 20px rgba(168,85,247,.3); }
+.cEM { color:var(--em); border-color:var(--em-bd); background:var(--em-bg); }
+.cEM.sel { box-shadow: 0 0 0 3px rgba(100,116,139,.35), 0 6px 20px rgba(0,0,0,.3); }
+
+/* ── Buttons ── */
+.btn-row { display:flex; gap:10px; animation: fadeUp .5s ease .25s both; }
+.btn {
+  flex:1; padding: 14px 20px; border-radius: 12px; border: 2px solid;
+  font-family: 'DM Sans', sans-serif; font-size: 15px; font-weight: 600;
+  cursor: pointer; transition: all .22s ease; letter-spacing: .2px;
+}
+.btn:hover:not(:disabled) { transform: translateY(-2px); }
+.btn:active:not(:disabled) { transform: translateY(0); }
+.btn:disabled { opacity: .35; cursor: not-allowed; }
+.btn-rst { flex: 0 0 auto; padding: 14px 16px; background:transparent; color:var(--muted); border-color:var(--border); }
+.btn-rst:hover:not(:disabled) { color:var(--text); border-color: rgba(0,0,0,0.2); background: rgba(0,0,0,0.04); }
+.btn-chk { background:rgba(59,130,246,.12); color:var(--b2); border-color:var(--b2-bd); }
+.btn-chk:hover:not(:disabled) { background:rgba(59,130,246,.22); box-shadow:0 4px 16px rgba(59,130,246,.2); }
+.btn-nxt { background:rgba(16,185,129,.12); color:var(--ok); border-color:rgba(16,185,129,.5); }
+.btn-nxt:hover:not(:disabled) { background:rgba(16,185,129,.22); box-shadow:0 4px 16px rgba(16,185,129,.2); }
+
+/* ── Explanation Panel ── */
+.expl {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 16px; padding: 20px; margin-top: 14px;
+  display: none; box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+}
+.expl.vis { display:block; animation: fadeUp .35s ease; }
+.expl-ttl {
+  font-family: 'Space Mono', monospace; font-size: 10px; color: var(--muted);
+  text-transform: uppercase; letter-spacing: 2px; margin-bottom: 14px;
+}
+.expl-item { display:flex; gap:10px; align-items:flex-start; font-size:13px; margin-bottom:10px; line-height:1.4; }
+.expl-status { font-size:15px; flex-shrink:0; margin-top:1px; }
+.expl-fname { font-family:'Space Mono',monospace; font-size:10px; color:var(--muted); margin-bottom:2px; }
+.expl-body { color:var(--text); }
+.expl-body small { color:var(--muted); display:block; margin-top:2px; font-size:11.5px; }
+
+/* ── Score Screen ── */
+.score-screen {
+  display: none; text-align: center;
+  padding: 48px 20px 40px;
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 24px; box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+}
+.score-screen.vis { display:block; animation: popIn .5s cubic-bezier(.34,1.56,.64,1); }
+.sc-emoji { font-size: 72px; margin-bottom: 14px; }
+.sc-num {
+  font-family: 'Righteous', sans-serif; font-size: 68px; line-height: 1;
+  background: linear-gradient(135deg, #2b72d8, #0e9e6e);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+.sc-of { font-family:'Space Mono',monospace; font-size:13px; color:var(--muted); margin:4px 0 0; text-transform:uppercase; letter-spacing:2px; }
+.sc-msg { font-size:22px; font-weight:700; margin: 22px 0 6px; }
+.sc-sub { color:var(--muted); font-size:14px; margin-bottom:28px; }
+.round-badges { display:flex; justify-content:center; gap:12px; flex-wrap:wrap; margin-bottom:32px; }
+.rbadge {
+  padding: 12px 14px; background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; text-align: center; box-shadow: 0 1px 6px rgba(0,0,0,0.06);
+}
+.rbadge-lbl { font-family:'Space Mono',monospace; font-size:9px; color:var(--muted); text-transform:uppercase; letter-spacing:1px; }
+.rbadge-score { font-family:'Space Mono',monospace; font-size:18px; font-weight:700; color:var(--ok); margin:4px 0 2px; }
+.btn-play-again {
+  background: linear-gradient(130deg, #2b72d8, #8040c8);
+  color: #fff; border: none; padding: 15px 48px;
+  border-radius: 14px; font-size: 16px; font-weight: 600;
+  cursor: pointer; font-family: 'DM Sans', sans-serif;
+  transition: all .25s; box-shadow: 0 4px 16px rgba(43,114,216,0.3);
+}
+.btn-play-again:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(43,114,216,0.35); }
+
+/* ── Animations ── */
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(18px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+@keyframes popIn {
+  from { opacity:0; transform:scale(.82); }
+  to   { opacity:1; transform:scale(1); }
+}
+@keyframes shake {
+  0%,100% { transform:translateX(0); }
+  20% { transform:translateX(-6px); }
+  40% { transform:translateX(6px); }
+  60% { transform:translateX(-4px); }
+  80% { transform:translateX(4px); }
+}
+
+/* ── Drag & Drop ── */
+.chip[draggable] { cursor: grab; }
+.chip[draggable]:active { cursor: grabbing; }
+.chip.dragging {
+  opacity: 0.4;
+  transform: scale(0.95);
+  transition: opacity .15s, transform .15s;
+}
+.fbox.drag-over {
+  border-style: solid !important;
+  border-color: #2b72d8 !important;
+  background: rgba(43,114,216,0.08) !important;
+  transform: scale(1.04);
+  box-shadow: 0 0 0 3px rgba(43,114,216,0.2);
+}
+/* Ghost chip that floats under finger/cursor */
+#dragGhost {
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.88;
+  transform: translate(-50%, -50%) rotate(-4deg) scale(1.08);
+  transition: none;
+  display: none;
+}
+
+/* ── Responsive ── */
+@media(max-width:580px) {
+  .frow { grid-template-columns: 1fr; gap:3px; }
+  .flow-icon { width:36px; height:36px; font-size:9px; }
+  .msg-head { flex-direction:column; }
+  .btn-row { flex-wrap:wrap; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="header">
+    <div class="logo">SWIFT Quiz 🏦</div>
+    <div class="tagline">Cover Payment Propagation Challenge</div>
+  </div>
+
+  <div class="progress-strip" id="progressStrip"></div>
+  <div class="score-strip" id="scoreStrip">Score: <em id="scoreLive">0</em> / <em id="totalLive">0</em></div>
+
+  <div id="quizArea"></div>
+  <div class="score-screen" id="scoreScreen">
+    <div class="sc-emoji" id="scEmoji">🎉</div>
+    <div class="sc-num" id="scNum">0/0</div>
+    <div class="sc-of">correct answers</div>
+    <div class="sc-msg" id="scMsg"></div>
+    <div class="sc-sub" id="scSub"></div>
+    <div class="round-badges" id="roundBadges"></div>
+    <button class="btn-play-again" onclick="restart()">🔄 Play Again</button>
+  </div>
+
+</div>
+<script>
+/* ═══════════════════════════════════════════
+   DATA
+═══════════════════════════════════════════ */
+const BANKS = {
+  B1:    { label:'Bank 1',      col:'#f43f5e', bg:'rgba(244,63,94,0.12)',   bd:'rgba(244,63,94,0.5)',   cls:'fB1 cB1' },
+  B2:    { label:'Bank 2',      col:'#3b82f6', bg:'rgba(59,130,246,0.12)',  bd:'rgba(59,130,246,0.5)',  cls:'fB2 cB2' },
+  B3:    { label:'Bank 3',      col:'#f59e0b', bg:'rgba(245,158,11,0.12)',  bd:'rgba(245,158,11,0.5)',  cls:'fB3 cB3' },
+  B4:    { label:'Bank 4',      col:'#10b981', bg:'rgba(16,185,129,0.12)',  bd:'rgba(16,185,129,0.5)',  cls:'fB4 cB4' },
+  B5:    { label:'Bank 5',      col:'#a855f7', bg:'rgba(168,85,247,0.12)', bd:'rgba(168,85,247,0.5)', cls:'fB5 cB5' },
+  EMPTY: { label:'None / N/A', col:'#64748b', bg:'rgba(100,116,139,0.12)', bd:'rgba(100,116,139,0.4)', cls:'fEM cEM' }
+};
+
+const ROUNDS = [
+  {
+    id:1, type:'pacs.008', badgeCls:'badge-008',
+    from:1, to:5, isDirect:true,
+    desc:'Direct customer credit transfer — Bank 1 sends to Bank 5 with full customer & routing info.',
+    section:'Credit Transfer Transaction Information',
+    note: null,
+    fields:[
+      { lbl:'Ultimate Debtor',                  ans:null,    pre:'👤 Ultimate Debtor',   hint:'The original person behind the debtor — pre-filled for context' },
+      { lbl:'Initiating Party',                 ans:null,    pre:'🏢 Initiating Party',  hint:'The party that initiated the payment — pre-filled for context' },
+      { lbl:'Debtor',                           ans:null,    pre:'🏭 Debtor',            hint:'The corporate customer making payment — pre-filled for context' },
+      { lbl:'Debtor Agent',                     ans:'B1',    hint:'The bank that holds the debtor\'s account — who kicked off this wire?' },
+      { lbl:'Instructing Reimbursement Agent',  ans:'B2',    hint:'First bank in the interbank reimbursement chain' },
+      { lbl:'Instructed Reimbursement Agent',   ans:'B3',    hint:'The bank being asked to reimburse Bank 2' },
+      { lbl:'3rd Reimbursement Agent',          ans:'B4',    hint:'The third correspondent bank before the creditor\'s bank' },
+      { lbl:'Instructing Agent',                ans:'B1',    hint:'Who is SENDING this pacs.008 directly?' },
+      { lbl:'Instructed Agent',                 ans:'B5',    hint:'Who is RECEIVING this pacs.008 directly? Think: final destination.' },
+      { lbl:'Creditor Agent',                   ans:'B5',    hint:'The bank that holds the creditor\'s account' },
+      { lbl:'Creditor',                         ans:null,    pre:'🏭 Creditor',          hint:'The beneficiary company — pre-filled for context' },
+      { lbl:'Ultimate Creditor',                ans:null,    pre:'👤 Ultimate Creditor', hint:'The ultimate beneficiary person — pre-filled for context' },
+    ]
+  },
+  {
+    id:2, type:'pacs.009 Cover', badgeCls:'badge-009',
+    from:1, to:2, isDirect:false,
+    desc:'1st cover hop. Bank 1 initiates the interbank funds transfer. No history trail yet!',
+    section:'Credit Transfer Transaction Information',
+    note:'ℹ️  The Underlying Customer Credit Transfer block in this message is identical to the pacs.008 above.',
+    fields:[
+      { lbl:'Debtor',                       ans:'B1',    hint:'In cover payments, the Debtor is the originating bank of the interbank funds' },
+      { lbl:'Creditor',                     ans:'B5',    hint:'The ultimate destination bank of the interbank funds — always the same' },
+      { lbl:'Previous Instructing Agent 1', ans:'EMPTY', hint:'First hop ever — nobody has instructed before us!' },
+      { lbl:'Previous Instructing Agent 2', ans:'EMPTY', hint:'Still the very first hop' },
+      { lbl:'Previous Instructing Agent 3', ans:'EMPTY', hint:'Still the very first hop' },
+      { lbl:'Instructing Agent',            ans:'B1',    hint:'Who is SENDING this cover message right now?' },
+      { lbl:'Instructed Agent',             ans:'B2',    hint:'Who is RECEIVING this cover hop?' },
+      { lbl:'Intermediary Agent 1',         ans:'B3',    hint:'A future bank still ahead in the chain — we can peek forward!' },
+      { lbl:'Debtor Agent',                 ans:'B2',    hint:'The correspondent bank where the interbank debtor\'s account sits' },
+      { lbl:'Creditor Agent',               ans:'B4',    hint:'The correspondent bank that is the gateway to Bank 5' },
+    ]
+  },
+  {
+    id:3, type:'pacs.009 Cover', badgeCls:'badge-009',
+    from:2, to:3, isDirect:false,
+    desc:'2nd cover hop. Bank 2 passes the cover to Bank 3. Bank 1\'s instruction is now history!',
+    section:'Credit Transfer Transaction Information',
+    note:'ℹ️  The Underlying Customer Credit Transfer block is identical to the pacs.008.',
+    fields:[
+      { lbl:'Debtor',                       ans:'B1',    hint:'Always the original cover initiator — never changes' },
+      { lbl:'Creditor',                     ans:'B5',    hint:'Always the final destination — never changes' },
+      { lbl:'Previous Instructing Agent 1', ans:'B1',    hint:'Bank 1 just instructed Bank 2 in the previous hop — now it\'s historical record!' },
+      { lbl:'Previous Instructing Agent 2', ans:'EMPTY', hint:'Only ONE hop has happened before this one' },
+      { lbl:'Previous Instructing Agent 3', ans:'EMPTY', hint:'Only ONE hop has happened before this one' },
+      { lbl:'Instructing Agent',            ans:'B2',    hint:'Bank 2 is the current sender' },
+      { lbl:'Instructed Agent',             ans:'B3',    hint:'Bank 3 is the next receiver' },
+      { lbl:'Intermediary Agent 1',         ans:'EMPTY', hint:'Bank 3 was the listed intermediary — but now it\'s the Instructed Agent, so it\'s removed from here!' },
+      { lbl:'Debtor Agent',                 ans:'B2',    hint:'Stays constant across ALL cover hops' },
+      { lbl:'Creditor Agent',               ans:'B4',    hint:'Stays constant across ALL cover hops' },
+    ]
+  },
+  {
+    id:4, type:'pacs.009 Cover', badgeCls:'badge-009',
+    from:3, to:4, isDirect:false,
+    desc:'3rd cover hop. Bank 3 passes to Bank 4. Two banks are accumulating in the trail!',
+    section:'Credit Transfer Transaction Information',
+    note:'ℹ️  The Underlying Customer Credit Transfer block is identical to the pacs.008.',
+    fields:[
+      { lbl:'Debtor',                       ans:'B1',    hint:'Always Bank 1 — the original initiator' },
+      { lbl:'Creditor',                     ans:'B5',    hint:'Always Bank 5 — the final destination' },
+      { lbl:'Previous Instructing Agent 1', ans:'B1',    hint:'Bank 1 — the very first in the historical trail' },
+      { lbl:'Previous Instructing Agent 2', ans:'B2',    hint:'Bank 2 — added from the second hop. Trail is growing!' },
+      { lbl:'Previous Instructing Agent 3', ans:'EMPTY', hint:'Only TWO hops have happened before this one' },
+      { lbl:'Instructing Agent',            ans:'B3',    hint:'Bank 3 is the current sender' },
+      { lbl:'Instructed Agent',             ans:'B4',    hint:'Bank 4 is the receiver — almost there!' },
+      { lbl:'Intermediary Agent 1',         ans:'EMPTY', hint:'No future intermediaries listed at this stage' },
+      { lbl:'Debtor Agent',                 ans:'B2',    hint:'Constant — always Bank 2' },
+      { lbl:'Creditor Agent',               ans:'B4',    hint:'Constant — always Bank 4' },
+    ]
+  },
+  {
+    id:5, type:'pacs.009 Cover', badgeCls:'badge-009',
+    from:4, to:5, isDirect:false,
+    desc:'🏁 Final hop! Bank 4 delivers to Bank 5. Full history trail complete — mission accomplished!',
+    section:'Credit Transfer Transaction Information',
+    note:'ℹ️  The Underlying Customer Credit Transfer block is identical to the pacs.008.',
+    fields:[
+      { lbl:'Debtor',                       ans:'B1',    hint:'Always Bank 1' },
+      { lbl:'Creditor',                     ans:'B5',    hint:'And we\'ve arrived! Bank 5 is both Creditor and Instructed Agent now' },
+      { lbl:'Previous Instructing Agent 1', ans:'B1',    hint:'Bank 1 — first in the historical breadcrumb trail' },
+      { lbl:'Previous Instructing Agent 2', ans:'B2',    hint:'Bank 2 — second breadcrumb' },
+      { lbl:'Previous Instructing Agent 3', ans:'B3',    hint:'Bank 3 — third breadcrumb. Full house of three!' },
+      { lbl:'Instructing Agent',            ans:'B4',    hint:'Bank 4 is the final sender' },
+      { lbl:'Instructed Agent',             ans:'B5',    hint:'Bank 5 receives the cover — journey complete!' },
+      { lbl:'Intermediary Agent 1',         ans:'EMPTY', hint:'No more future banks — we\'re at the end of the line!' },
+      { lbl:'Debtor Agent',                 ans:'B2',    hint:'Constant throughout — always Bank 2' },
+      { lbl:'Creditor Agent',               ans:'B4',    hint:'Constant throughout — always Bank 4' },
+    ]
+  }
+];
+
+/* ═══════════════════════════════════════════
+   STATE
+═══════════════════════════════════════════ */
+let S = {
+  round: 0,
+  answers: {},     // fieldIdx → bankKey
+  selected: null,  // currently selected chip key
+  checked: false,
+  roundScores: [],
+  totalCorrect: 0,
+  totalPossible: 0
+};
+
+function restart() {
+  S = { round:0, answers:{}, selected:null, checked:false, roundScores:[], totalCorrect:0, totalPossible:0 };
+  document.getElementById('scoreScreen').classList.remove('vis');
+  document.getElementById('quizArea').style.display = '';
+  document.getElementById('scoreStrip').style.display = '';
+  document.getElementById('progressStrip').style.display = '';
+  render();
+}
+
+/* ═══════════════════════════════════════════
+   ACTIONS
+═══════════════════════════════════════════ */
+function selectChip(key) {
+  if (S.checked) return;
+  S.selected = (S.selected === key) ? null : key;
+  refreshChips();
+  refreshFields();
+}
+
+function clickField(idx) {
+  const f = ROUNDS[S.round].fields[idx];
+  if (f.pre || S.checked) return;
+  if (S.selected !== null) {
+    S.answers[idx] = S.selected;
+  } else if (S.answers[idx] !== undefined) {
+    delete S.answers[idx];
+  }
+  refreshFields();
+  refreshButtons();
+}
+
+function checkAnswers() {
+  if (S.checked) return;
+  S.checked = true;
+  const rnd = ROUNDS[S.round];
+  let correct = 0, total = 0;
+  rnd.fields.forEach((f, i) => {
+    if (!f.pre) { total++; if (S.answers[i] === f.ans) correct++; }
+  });
+  S.roundScores.push({ correct, total, rndId: rnd.id });
+  S.totalCorrect += correct;
+  S.totalPossible += total;
+  document.getElementById('scoreLive').textContent = S.totalCorrect;
+  document.getElementById('totalLive').textContent = S.totalPossible;
+  refreshFields();
+  refreshButtons();
+  showExplanation();
+}
+
+function nextRound() {
+  if (S.round >= ROUNDS.length - 1) { showScore(); return; }
+  S.round++;
+  S.answers = {}; S.selected = null; S.checked = false;
+  render();
+}
+
+function resetRound() {
+  S.answers = {}; S.selected = null; S.checked = false;
+  refreshFields(); refreshChips(); refreshButtons();
+  const ep = document.getElementById('explPanel');
+  if (ep) { ep.classList.remove('vis'); ep.innerHTML = ''; }
+}
+
+/* ═══════════════════════════════════════════
+   RENDER
+═══════════════════════════════════════════ */
+function render() {
+  renderProgress();
+  buildQuiz();
+  document.getElementById('scoreLive').textContent = S.totalCorrect;
+  document.getElementById('totalLive').textContent = S.totalPossible;
+}
+
+function renderProgress() {
+  const el = document.getElementById('progressStrip');
+  el.innerHTML = ROUNDS.map((r, i) => {
+    let cls = 'prog-dot';
+    if (i < S.round) cls += ' done';
+    else if (i === S.round) cls += ' active';
+    return `<div class="${cls}" title="Round ${i+1}: ${r.type} B${r.from}→B${r.to}"></div>`;
+  }).join('') + `<span class="prog-lbl">Round ${S.round+1} / ${ROUNDS.length}</span>`;
+}
+
+function buildQuiz() {
+  const rnd = ROUNDS[S.round];
+  document.getElementById('quizArea').innerHTML = `
+    ${buildFlow(rnd)}
+    <div class="palette">
+      <div class="pal-lbl">Drag chips onto fields — or click a chip then click a field</div>
+      <div class="chips" id="chipsContainer">${buildChipsHTML()}</div>
+    </div>
+    <div class="msg-card">
+      <div class="msg-head">
+        <div style="flex:1">
+          <div class="msg-route">${bankBadge(rnd.from)} <span style="color:var(--muted);font-size:13px">→</span> ${bankBadge(rnd.to)}</div>
+          <div class="msg-desc">${rnd.desc}</div>
+        </div>
+        <div class="msg-badge ${rnd.badgeCls}">${rnd.type}</div>
+      </div>
+      ${rnd.note ? `<div class="note-bar">${rnd.note}</div>` : ''}
+      <div class="sec-bar">${rnd.section}</div>
+      <div class="fields" id="fieldsContainer">${buildFieldsHTML(rnd)}</div>
+    </div>
+    <div class="btn-row" id="btnRow">${buildButtonsHTML(rnd)}</div>
+    <div class="expl" id="explPanel"></div>
+  `;
+  attachListeners();
+}
+
+function buildFlow(rnd) {
+  if (rnd.isDirect) return buildFlowDirect();
+  return buildFlowCover(rnd);
+}
+
+function buildFlowDirect() {
+  // Show BOTH: pacs.008 direct arc + all pacs.009 cover hops below
+  const banks = [1,2,3,4,5];
+  let h = `<div class="flow flow-direct">
+    <div class="flow-legend-row">
+      <span class="flow-leg leg-008">━━ pacs.008 direct</span>
+      <span class="flow-leg leg-009">━━ pacs.009 cover hops</span>
+    </div>
+    <div class="flow-inner">`;
+
+  // SVG arc spanning full width for pacs.008
+  h += `<div class="flow-arc-wrap">
+    <svg class="flow-arc-svg" viewBox="0 0 500 48" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="arr008" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+          <path d="M0,0 L0,6 L8,3 z" fill="#2b72d8"/>
+        </marker>
+      </defs>
+      <path d="M 20,44 C 20,4 480,4 480,44" fill="none" stroke="#2b72d8" stroke-width="2.5"
+            stroke-dasharray="6,4" marker-end="url(#arr008)"/>
+      <text x="250" y="16" text-anchor="middle" font-family="'Space Mono',monospace"
+            font-size="11" fill="#2b72d8" font-weight="700">pacs.008</text>
+    </svg>
+  </div>`;
+
+  // Bank icons + cover hop lines below
+  h += `<div class="flow-banks-row">`;
+  banks.forEach((b, i) => {
+    const bk = BANKS[`B${b}`];
+    const isEndpoint = b === 1 || b === 5;
+    let style = `color:${bk.col};border-color:${bk.bd};background:${bk.bg};`;
+    if (isEndpoint) style += `box-shadow:0 0 12px ${bk.col}88;`;
+    h += `<div class="flow-bank"><div class="flow-icon" style="${style}">B${b}</div><div class="flow-name">Bank ${b}</div></div>`;
+    if (i < 4) {
+      h += `<div class="flow-conn">
+        <div class="flow-line hop-cover"></div>
+        <div class="flow-conn-lbl">pacs.009</div>
+      </div>`;
+    }
+  });
+  h += `</div></div></div>`;
+  return h;
+}
+
+function buildFlowCover(rnd) {
+  const banks = [1,2,3,4,5];
+  let h = '<div class="flow">';
+  banks.forEach((b, i) => {
+    const bk = BANKS[`B${b}`];
+    let style = `color:${bk.col};border-color:${bk.bd};background:${bk.bg};`;
+    const isHop = b === rnd.from || b === rnd.to;
+    if (isHop) style += `box-shadow:0 0 14px ${bk.col}99;transform:scale(1.12);`;
+    h += `<div class="flow-bank"><div class="flow-icon" style="${style}">B${b}</div><div class="flow-name">Bank ${b}</div></div>`;
+    if (i < 4) {
+      const active = b === rnd.from;
+      const done   = b < rnd.from;
+      let lc = 'flow-line' + (active ? ' hop-active' : done ? ' hop-done' : '');
+      h += `<div class="flow-conn"><div class="${lc}"></div>${active ? `<div class="flow-conn-lbl">pacs.009</div>` : ''}</div>`;
+    }
+  });
+  return h + '</div>';
+}
+
+function bankBadge(n) {
+  const bk = BANKS[`B${n}`];
+  return `<span style="color:${bk.col};font-family:'Space Mono',monospace;font-size:17px;font-weight:700">Bank ${n}</span>`;
+}
+
+function clearField(idx) {
+  if (S.checked) return;
+  delete S.answers[idx];
+  refreshFields();
+  refreshButtons();
+}
+
+function buildFieldsHTML(rnd) {
+  return rnd.fields.map((f, i) => {
+    if (f.pre) return `<div class="frow pre"><div class="fname">${f.lbl}</div><div class="fbox pre-box">${f.pre}</div></div>`;
+    return `<div class="frow"><div class="fname">${f.lbl}</div>
+      <div class="fbox" id="f${i}" data-idx="${i}">
+        <span id="fv${i}">—</span>
+        <span class="hint-i" title="${f.hint}">ⓘ</span>
+        <button class="fbox-clear" id="fc${i}" onclick="event.stopPropagation();clearField(${i})" title="Clear this field">×</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function buildChipsHTML() {
+  return Object.entries(BANKS).map(([k, bk]) => {
+    const chipCls = bk.cls.split(' ')[1];
+    const selCls = S.selected === k ? ' sel' : '';
+    return `<div class="chip ${chipCls}${selCls}" data-key="${k}" draggable="true">${bk.label}</div>`;
+  }).join('');
+}
+
+function buildButtonsHTML(rnd) {
+  const quizzable = rnd.fields.filter(f => !f.pre).length;
+  const filled    = Object.keys(S.answers).length;
+  const isLast    = S.round >= ROUNDS.length - 1;
+  return `
+    <button class="btn btn-rst" onclick="resetRound()" title="Clear all answers">↺ Clear ALL</button>
+    <button class="btn btn-chk" onclick="checkAnswers()" ${S.checked ? 'disabled' : ''}>
+      ${S.checked ? '✓ Checked' : `Check (${filled}/${quizzable} filled)`}
+    </button>
+    <button class="btn btn-nxt" onclick="nextRound()" ${!S.checked ? 'disabled' : ''}>
+      ${isLast ? '🏁 Final Score' : 'Next Round →'}
+    </button>`;
+}
+
+/* ── Partial re-renders ── */
+function refreshFields() {
+  const rnd = ROUNDS[S.round];
+  rnd.fields.forEach((f, i) => {
+    if (f.pre) return;
+    const box = document.getElementById(`f${i}`);
+    const val = document.getElementById(`fv${i}`);
+    const clrBtn = document.getElementById(`fc${i}`);
+    if (!box || !val) return;
+    const ans = S.answers[i];
+    const bk  = ans ? BANKS[ans] : null;
+    box.className = 'fbox';
+
+    if (S.checked) {
+      const correct = ans === f.ans;
+      box.classList.add(correct ? 'ok' : 'err');
+      if (correct && bk) {
+        val.textContent = bk.label + ' ✓';
+      } else {
+        const given = (ans && bk) ? bk.label : '(blank)';
+        val.textContent = given + ' ✗';
+      }
+      box.style.cursor = 'default';
+      if (clrBtn) clrBtn.style.display = 'none';
+    } else {
+      if (ans && bk) {
+        box.classList.add(bk.cls.split(' ')[0]);
+        box.classList.add('has-val');
+        val.textContent = bk.label;
+      } else {
+        val.textContent = '—';
+        if (S.selected) box.classList.add('ready');
+      }
+    }
+  });
+}
+
+function refreshChips() {
+  document.querySelectorAll('#chipsContainer .chip').forEach(c => {
+    const k = c.dataset.key;
+    const bk = BANKS[k];
+    const chipCls = bk.cls.split(' ')[1];
+    c.className = `chip ${chipCls}${S.selected === k ? ' sel' : ''}`;
+  });
+}
+
+function refreshButtons() {
+  const btnRow = document.getElementById('btnRow');
+  if (btnRow) btnRow.innerHTML = buildButtonsHTML(ROUNDS[S.round]);
+}
+
+function showExplanation() {
+  const panel = document.getElementById('explPanel');
+  if (!panel) return;
+  const rnd = ROUNDS[S.round];
+  const items = rnd.fields.map((f, i) => {
+    if (f.pre) return '';
+    const given = S.answers[i];
+    const correct = given === f.ans;
+    const correctLabel = f.ans ? BANKS[f.ans].label : 'None / N/A';
+    const correctCol   = f.ans ? BANKS[f.ans].col : '#64748b';
+    return `<div class="expl-item">
+      <span class="expl-status">${correct ? '✅' : '❌'}</span>
+      <div>
+        <div class="expl-fname">${f.lbl}</div>
+        <div class="expl-body">
+          ${correct
+            ? `<strong style="color:${correctCol}">${correctLabel}</strong>`
+            : `<strong style="color:#f43f5e">${given ? BANKS[given].label : '(not filled)'}</strong>
+               <span style="color:var(--muted)"> → correct: </span>
+               <strong style="color:#10b981">${correctLabel}</strong>`}
+          <small>${f.hint}</small>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+  panel.innerHTML = `<div class="expl-ttl">📋 Explanations for Round ${S.round + 1}</div>${items}`;
+  panel.classList.add('vis');
+  setTimeout(() => panel.scrollIntoView({ behavior:'smooth', block:'nearest' }), 100);
+}
+
+/* ── Event listeners ── */
+let _dragKey = null; // key being dragged
+
+function attachListeners() {
+  // ── Click interactions (unchanged) ──
+  document.querySelectorAll('.fbox[data-idx]').forEach(el => {
+    el.addEventListener('click', () => { clickField(+el.dataset.idx); });
+  });
+  document.querySelectorAll('#chipsContainer .chip').forEach(el => {
+    el.addEventListener('click', () => selectChip(el.dataset.key));
+  });
+
+  // ── HTML5 Drag (desktop) ──
+  document.querySelectorAll('#chipsContainer .chip[draggable]').forEach(chip => {
+    chip.addEventListener('dragstart', e => {
+      if (S.checked) { e.preventDefault(); return; }
+      _dragKey = chip.dataset.key;
+      e.dataTransfer.effectAllowed = 'copy';
+      e.dataTransfer.setData('text/plain', _dragKey);
+      // Use a clean ghost image
+      const ghost = document.getElementById('dragGhost');
+      ghost.textContent = chip.textContent;
+      ghost.className = chip.className.replace(' sel','') + ' chip';
+      ghost.style.display = 'block';
+      ghost.style.left = '-200px';
+      ghost.style.top = '-200px';
+      try { e.dataTransfer.setDragImage(ghost, ghost.offsetWidth/2, ghost.offsetHeight/2); } catch(e){}
+      setTimeout(() => chip.classList.add('dragging'), 0);
+    });
+    chip.addEventListener('dragend', () => {
+      chip.classList.remove('dragging');
+      _dragKey = null;
+      document.getElementById('dragGhost').style.display = 'none';
+    });
+  });
+
+  document.querySelectorAll('.fbox[data-idx]').forEach(box => {
+    box.addEventListener('dragover', e => {
+      if (S.checked || !_dragKey) return;
+      e.preventDefault();
+      e.dataTransfer.dropEffect = 'copy';
+      box.classList.add('drag-over');
+    });
+    box.addEventListener('dragleave', () => box.classList.remove('drag-over'));
+    box.addEventListener('drop', e => {
+      e.preventDefault();
+      box.classList.remove('drag-over');
+      if (S.checked) return;
+      // Prefer _dragKey (set from chip.dataset.key) — dataTransfer can be unreliable
+      const key = _dragKey || e.dataTransfer.getData('text/plain');
+      if (!key || !BANKS[key]) return;  // guard against invalid keys
+      const idx = +box.dataset.idx;
+      S.answers[idx] = key;
+      S.selected = null;
+      refreshFields();
+      refreshChips();
+      refreshButtons();
+    });
+  });
+
+  // ── Touch drag (mobile) ──
+  const ghost = document.getElementById('dragGhost');
+  let _touchChip = null, _touchKey = null, _lastTarget = null;
+
+  document.querySelectorAll('#chipsContainer .chip[draggable]').forEach(chip => {
+    chip.addEventListener('touchstart', e => {
+      if (S.checked) return;
+      _touchKey = chip.dataset.key;
+      _touchChip = chip;
+      ghost.textContent = chip.textContent;
+      ghost.className = chip.className.replace(' sel','') + ' chip';
+      ghost.style.display = 'block';
+      chip.classList.add('dragging');
+      moveTouchGhost(e.touches[0]);
+    }, { passive: true });
+
+    chip.addEventListener('touchmove', e => {
+      if (!_touchKey) return;
+      e.preventDefault();
+      const touch = e.touches[0];
+      moveTouchGhost(touch);
+      // Highlight target
+      const el = document.elementFromPoint(touch.clientX, touch.clientY);
+      const target = el && el.closest('.fbox[data-idx]');
+      if (_lastTarget && _lastTarget !== target) _lastTarget.classList.remove('drag-over');
+      if (target && !S.checked) { target.classList.add('drag-over'); _lastTarget = target; }
+      else _lastTarget = null;
+    }, { passive: false });
+
+    chip.addEventListener('touchend', e => {
+      if (!_touchKey) return;
+      chip.classList.remove('dragging');
+      ghost.style.display = 'none';
+      if (_lastTarget) {
+        _lastTarget.classList.remove('drag-over');
+        const idx = +_lastTarget.dataset.idx;
+        S.answers[idx] = _touchKey;
+        S.selected = null;
+        refreshFields();
+        refreshChips();
+        refreshButtons();
+      }
+      _touchChip = null; _touchKey = null; _lastTarget = null;
+    });
+  });
+
+  function moveTouchGhost(touch) {
+    ghost.style.left = touch.clientX + 'px';
+    ghost.style.top  = touch.clientY + 'px';
+  }
+}
+
+/* ═══════════════════════════════════════════
+   SCORE SCREEN
+═══════════════════════════════════════════ */
+function showScore() {
+  document.getElementById('quizArea').style.display = 'none';
+  document.getElementById('scoreStrip').style.display = 'none';
+  document.getElementById('progressStrip').style.display = 'none';
+
+  const pct = Math.round((S.totalCorrect / S.totalPossible) * 100);
+  document.getElementById('scNum').textContent = `${S.totalCorrect}/${S.totalPossible}`;
+
+  let emoji='🎉', msg='Outstanding!', sub='You could teach this to others now!';
+  if (pct < 40) { emoji='📚'; msg='Keep Studying!'; sub='Review the diagrams and try again — you\'ll get there!'; }
+  else if (pct < 65) { emoji='🤔'; msg='Getting There!'; sub='Good start! A few more passes and you\'ll nail it.'; }
+  else if (pct < 85) { emoji='💪'; msg='Well Done!'; sub='Solid grasp of the cover chain propagation!'; }
+
+  document.getElementById('scEmoji').textContent = emoji;
+  document.getElementById('scMsg').textContent = msg;
+  document.getElementById('scSub').textContent = sub;
+
+  document.getElementById('roundBadges').innerHTML = S.roundScores.map(rs => {
+    const r = ROUNDS.find(x => x.id === rs.rndId);
+    return `<div class="rbadge">
+      <div class="rbadge-lbl">Round ${rs.rndId}</div>
+      <div class="rbadge-score">${rs.correct}/${rs.total}</div>
+      <div class="rbadge-lbl" style="margin-top:2px">${r.type}<br>B${r.from}→B${r.to}</div>
+    </div>`;
+  }).join('');
+
+  document.getElementById('scoreScreen').classList.add('vis');
+}
+
+/* ── Init ── */
+render();
+</script>
+<!-- Drag ghost chip -->
+<div id="dragGhost"></div>
+</body>
+</html>
